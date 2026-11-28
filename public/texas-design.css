@@ -32,7 +32,6 @@ body.collins-gallery.design-page {
   position: relative;
   width: min(100%, 93rem, max(38rem, calc((100svh - 13rem) * 1.503)));
   overflow: hidden;
-  container-type: inline-size;
   box-shadow: 0 1px 12px #4236161f;
 }
 
@@ -42,14 +41,18 @@ body.collins-gallery.design-page {
   height: auto;
 }
 
-.design-plan h1 {
-  position: absolute;
-  top: 29.5%;
-  left: 31.7%;
-  transform: translate(-50%, -50%);
-  margin: 0;
-  color: var(--ink);
-  font: 400 clamp(1.85rem, 7cqi, 6.5rem)/1 var(--serif);
+.design-plan picture { display: block; }
+
+.design-plan img {
+  max-height: calc(100svh - 13rem);
+  object-fit: cover;
+  object-position: center 58%;
+  filter: brightness(1.09);
+}
+
+.design-copy h1 {
+  margin: 0 0 .4rem;
+  font: 400 clamp(2.4rem, 6vw, 4.7rem)/.98 var(--serif);
 }
 
 .design-copy {
@@ -77,13 +80,8 @@ body.collins-gallery.design-page {
 
 @media (max-width: 600px) {
   .design-plan img {
-    width: 153%;
-    max-width: none;
-  }
-
-  .design-plan h1 {
-    left: 48.5%;
-    font-size: clamp(1.85rem, 11cqi, 3.5rem);
+    max-height: none;
+    object-fit: contain;
   }
 
   .design-copy {
