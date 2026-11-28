@@ -24,10 +24,6 @@
   width: min(100%, 204svh);
 }
 
-.southfork > .wallpaper img {
-  transform: scale(1.045); /* Trim the paper edge of the scan. */
-}
-
 .dfw-wallpaper.southfork::after {
   background: linear-gradient(0deg, #142217ee, #14221778 19%, transparent 45%);
 }
