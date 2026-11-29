@@ -1,0 +1,114 @@
+@font-face {
+  font-family: 'Canyon Rim';
+  src: url('/assets/fonts/canyon-rim.woff') format('woff');
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Parkly Soft Sans';
+  src: url('/assets/fonts/parkly-soft.woff') format('woff');
+  font-display: swap;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: #203326;
+  color: #fff7e8;
+  font: 1rem/1.5 'Parkly Soft Sans', Arial, sans-serif;
+}
+
+main {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  align-items: end;
+  min-height: 100vh;
+  min-height: 100svh;
+  padding: clamp(1.5rem, 6vw, 6rem);
+  padding-bottom: max(clamp(1.5rem, 6vw, 6rem), env(safe-area-inset-bottom));
+}
+
+.backdrop, main::before {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.backdrop {
+  z-index: -2;
+  object-fit: cover;
+  object-position: 58% center;
+}
+
+main::before {
+  content: '';
+  z-index: -1;
+  background: linear-gradient(0deg, #101e19f5 0%, #101e19b3 29%, transparent 70%);
+}
+
+h1 {
+  margin: 0;
+  font-size: clamp(.9rem, 2vw, 1.25rem);
+  font-weight: 400;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+
+h1 span {
+  display: block;
+  margin-bottom: .6rem;
+  font: 400 clamp(3.4rem, 11vw, 8rem)/.9 'Canyon Rim', Georgia, serif;
+  letter-spacing: -.045em;
+}
+
+.contact {
+  width: fit-content;
+  max-width: 100%;
+  margin-top: clamp(1.4rem, 4vw, 2rem);
+  padding-top: .75rem;
+  border-top: 1px solid #fff7e882;
+}
+
+.contact p { margin: 0; }
+
+address {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 1.4rem;
+  font-style: normal;
+}
+
+a {
+  display: grid;
+  align-content: center;
+  min-height: 44px;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  color: inherit;
+  text-underline-offset: .24em;
+}
+
+a:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+
+@media (max-width: 36rem) {
+  .backdrop { object-position: 64% center; }
+  main::before {
+    background: linear-gradient(0deg, #101e19fa 0%, #101e19c7 25%, transparent 63%);
+  }
+  address { display: grid; }
+  a { justify-self: start; }
+}
+
+@media (max-height: 34rem) and (orientation: landscape) {
+  main { padding-block: 1.25rem; }
+  main::before {
+    background: linear-gradient(75deg, #101e19f0, #101e19a8 45%, transparent 85%);
+  }
+  h1 span { font-size: clamp(3rem, 13vh, 5.5rem); }
+}

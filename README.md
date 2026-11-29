@@ -1,5 +1,15 @@
 # Collins Custom Pools & Backyards
 
+## Temporary public landing page
+
+The production Worker serves `landing/`. It contains the original Dallas skyline homepage image, the Collins name, and tap-to-call and tap-to-email links for Chase. Known previous page and album URLs redirect to the landing page. The sitemap lists only the homepage.
+
+The full vintage site immediately before this change is preserved on **[`archive/full-vintage-site-2026-11-29`](https://github.com/finechina4004/collins-website/tree/archive/full-vintage-site-2026-11-29)** at `e695ada65af51a6954eb54a3e39c82140d1a265b`. Continue development from that branch. To bring the saved site back to production once approved, revert the temporary landing release on `main`, then deploy through the existing Cloudflare integration. For a later full-site revision, bring its changes to `main` along with the full-site deployment configuration from the archive.
+
+For the temporary page, edit `landing/`, run `npm run check:deploy`, and publish through the existing GitHub main → Cloudflare integration. `npm run build:site` copies the temporary page into `dist/`.
+
+## Full-site reference
+
 The site presents Collins’ pool and backyard portfolio, services, family introduction, and call/text contact information. The homepage opens with typography and a CSS emblem. Repository: `finechina4004/collins-website`. Worker: `collins-website`.
 
 ## Saved full website
