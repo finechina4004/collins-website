@@ -23,10 +23,10 @@ main {
   position: relative;
   isolation: isolate;
   display: grid;
-  align-items: end;
+  align-items: start;
   min-height: 100vh;
   min-height: 100svh;
-  padding-block: 1.25rem max(clamp(1.75rem, 5.3svh, 4.5rem), calc(env(safe-area-inset-bottom) + 1rem));
+  padding-block: max(clamp(1.25rem, 4.5svh, 3.75rem), calc(env(safe-area-inset-top) + .5rem)) 1rem;
   padding-inline: max(1.25rem, env(safe-area-inset-left)) max(1.25rem, env(safe-area-inset-right));
 }
 
@@ -41,16 +41,16 @@ main {
 .shot {
   z-index: -2;
   object-fit: cover;
-  object-position: 53% 53%;
+  object-position: 53% 28%;
 }
 
-/* Feather the contrast around the lettering so the skyline keeps its original color. */
+/* Keep the contrast treatment in the open sky behind the contact information. */
 main::before {
   content: '';
   z-index: -1;
   background: radial-gradient(
-    ellipse clamp(24rem, 49vw, 47rem) clamp(13rem, 41svh, 23rem) at 50% calc(100% - var(--shade-lift, 4.5rem)),
-    #101915d9 3%, #101915a6 32%, #1019154d 61%, transparent 100%
+    ellipse clamp(23rem, 36vw, 40rem) clamp(12rem, 27svh, 17rem) at 50% 6rem,
+    #101d2b99, #101d2b8f 48%, #101d2b80 64%, transparent 100%
   );
 }
 
@@ -59,7 +59,7 @@ main::before {
   min-width: 0;
   max-width: 100%;
   text-align: center;
-  text-shadow: 0 1px 6px #101915c9;
+  text-shadow: 0 1px 5px #101d2bb3;
 }
 
 .wordmark {
@@ -70,19 +70,19 @@ main::before {
 
 .name {
   display: block;
-  font: 400 clamp(2.8rem, 6vw, 5.25rem)/.9 'Canyon Rim', Georgia, serif;
+  font: 400 clamp(2.7rem, 4.9vw, 4.4rem)/.9 'Canyon Rim', Georgia, serif;
   letter-spacing: -.035em;
 }
 
 .trade {
   display: block;
-  margin-top: .7rem;
+  margin-top: .45rem;
   font-size: clamp(.875rem, 1.3vw, 1rem);
   letter-spacing: .16em;
 }
 
 .details p {
-  margin: clamp(.75rem, 1.9svh, 1.35rem) 0 0;
+  margin: .65rem 0 0;
   font-size: .9375rem;
   letter-spacing: .07em;
 }
@@ -128,13 +128,30 @@ address a:focus-visible {
   }
 }
 
-@media (max-height: 41rem) and (orientation: portrait) {
-  main { --shade-lift: 7rem; }
+@media (max-width: 36rem) and (max-height: 49rem) and (orientation: portrait) {
+  main { padding-top: max(.875rem, env(safe-area-inset-top)); }
+  address { display: flex; gap: 0 .75rem; }
+  address a { font-size: .875rem; }
 }
 
 @media (max-height: 32rem) and (orientation: landscape) {
-  main { padding-bottom: max(.75rem, env(safe-area-inset-bottom)); }
-  .name { font-size: clamp(2rem, 4.7vw, 3.4rem); }
-  .trade { margin-top: .35rem; }
-  .details p { margin-top: .45rem; }
+  main { padding-top: max(.625rem, env(safe-area-inset-top)); }
+  .shot { object-position: 53% 12%; }
+  .name { font-size: clamp(1.8rem, 4.3vw, 3.1rem); }
+  .trade { margin-top: .15rem; }
+  .details p { margin-top: .25rem; }
+}
+
+@media (min-width: 35rem) and (max-height: 32rem) and (orientation: landscape) {
+  .details {
+    display: grid;
+    grid-template-columns: auto minmax(0, auto);
+    gap: 0 1rem;
+    align-items: center;
+  }
+
+  .wordmark { grid-column: 1 / -1; }
+  .details p { margin: 0; }
+  address { column-gap: .85rem; }
+  address a { font-size: .9375rem; }
 }
