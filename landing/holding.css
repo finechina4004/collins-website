@@ -27,42 +27,102 @@ body {
 }
 
 main {
-  --margin: clamp(1rem, 2.3vw, 2.25rem);
   display: grid;
-  grid-template:
-    'photo photo' minmax(22rem, 1fr)
-    'brand contact' auto
-    / minmax(0, 1fr) auto;
-  gap: clamp(1.25rem, 3vw, 2.25rem) clamp(1.5rem, 5vw, 5rem);
-  width: min(100%, 120rem);
+  grid-template-rows: minmax(13rem, 1fr) auto;
   min-height: 100vh;
   min-height: 100svh;
-  margin-inline: auto;
-  padding-block: max(var(--margin), env(safe-area-inset-top))
-    max(var(--margin), env(safe-area-inset-bottom));
-  padding-inline: max(var(--margin), env(safe-area-inset-left))
-    max(var(--margin), env(safe-area-inset-right));
 }
 
 .photograph {
+  --crop-x: 50%;
+  --crop-y: 55%;
   position: relative;
-  grid-area: photo;
-  background: #d0c6b2;
+  container-type: size;
+  overflow: hidden;
+  background: #34473d;
 }
 
-.photograph img {
+.shot {
   position: absolute;
   inset: 0;
   display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: 50% 53%;
+  object-position: var(--crop-x) var(--crop-y);
+}
+
+/* Use the same cover scale and anchor as the original photograph. */
+.motion-layer {
+  position: absolute;
+  top: var(--crop-y);
+  left: var(--crop-x);
+  width: max(100%, calc(100cqh * 1280 / 698));
+  transform: translate(calc(-1 * var(--crop-x)), calc(-1 * var(--crop-y)));
+  pointer-events: none;
+}
+
+.motion-layer svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.motion-toggle {
+  position: absolute;
+  right: max(.75rem, env(safe-area-inset-right));
+  bottom: .75rem;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid #fff7e86b;
+  border-radius: 50%;
+  background: #17251fbd;
+  color: var(--paper);
+  cursor: pointer;
+}
+
+.motion-toggle:not([hidden]) {
+  display: grid;
+  place-items: center;
+}
+
+.motion-toggle:hover { background: #17251f; }
+
+.motion-toggle::before {
+  content: '';
+  width: 11px;
+  height: 12px;
+  border-inline: 3px solid currentColor;
+}
+
+.motion-toggle[data-paused]::before {
+  width: 0;
+  height: 0;
+  margin-left: 2px;
+  border: 7px solid transparent;
+  border-right: 0;
+  border-left: 10px solid currentColor;
+}
+
+.motion-toggle:focus-visible {
+  outline: 2px solid var(--paper);
+  outline-offset: 3px;
+}
+
+.title-band {
+  --gutter: clamp(1.25rem, 4vw, 4rem);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .875rem clamp(1.25rem, 5vw, 4.5rem);
+  padding-block: clamp(1rem, 2vw, 1.5rem)
+    max(clamp(1rem, 2vw, 1.5rem), env(safe-area-inset-bottom));
+  padding-inline: max(var(--gutter), env(safe-area-inset-left))
+    max(var(--gutter), env(safe-area-inset-right));
 }
 
 .wordmark {
-  grid-area: brand;
-  align-self: center;
   margin: 0;
   text-transform: uppercase;
   font-weight: 400;
@@ -70,35 +130,35 @@ main {
 
 .name {
   display: block;
-  font: 400 clamp(3.25rem, 5.6vw, 5.25rem)/.88 'Canyon Rim', Georgia, serif;
+  font: 400 clamp(2.6rem, 4.9vw, 4.4rem)/.88 'Canyon Rim', Georgia, serif;
   letter-spacing: -.035em;
 }
 
 .trade {
   display: block;
-  margin-top: .7rem;
-  font-size: clamp(.9rem, 1.35vw, 1.0625rem);
+  margin-top: .55rem;
+  font-size: .9375rem;
   letter-spacing: .14em;
   line-height: 1.4;
 }
 
 .contact {
-  grid-area: contact;
-  align-self: center;
+  min-width: 0;
   border-inline-start: 1px solid var(--rule);
-  padding-inline-start: clamp(1.5rem, 3.7vw, 3.75rem);
+  padding-inline-start: clamp(1.25rem, 3.5vw, 3.5rem);
 }
 
 .contact p {
-  margin: 0;
+  margin: 0 0 .4rem;
   font-size: .9375rem;
-  letter-spacing: .11em;
+  letter-spacing: .09em;
 }
 
 address {
   display: flex;
+  align-items: center;
   flex-wrap: wrap;
-  gap: 0 clamp(.9rem, 2vw, 1.75rem);
+  gap: .25rem clamp(.75rem, 1.8vw, 1.5rem);
   font-style: normal;
 }
 
@@ -111,71 +171,75 @@ address a {
   color: inherit;
   font-size: 1.0625rem;
   letter-spacing: .025em;
-  text-decoration-color: #64756a;
-  text-underline-offset: .26em;
 }
 
-address a:hover { text-decoration-color: currentColor; }
+.call {
+  padding-inline: 1.1rem;
+  background: var(--ink);
+  color: var(--paper);
+  border-radius: 2px;
+  text-align: center;
+  text-decoration: none;
+}
+
+.call:hover { background: #3a5143; }
+
+.email {
+  text-decoration-color: #64756a;
+  text-underline-offset: .25em;
+}
+
+.email:hover { text-decoration-color: currentColor; }
 
 address a:focus-visible {
-  outline: 2px solid currentColor;
-  outline-offset: 4px;
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
 }
 
 @media (max-width: 49rem), (orientation: portrait) {
-  main {
-    --margin: clamp(1rem, 4vw, 1.5rem);
-    grid-template:
-      'brand' minmax(min-content, 1fr)
-      'photo' auto
-      'contact' minmax(min-content, 1.1fr)
-      / minmax(0, 1fr);
-    gap: clamp(1.1rem, 4vh, 2rem);
+  .photograph { --crop-x: 63%; }
+
+  .title-band {
+    flex-direction: column;
     text-align: center;
   }
 
-  .name { font-size: clamp(2.9rem, 12vw, 4.5rem); }
-  .photograph { aspect-ratio: 4 / 3; }
-  .photograph img { object-position: 53% 54%; }
+  .name { font-size: clamp(2.4rem, 11vw, 3.6rem); }
+  .trade { font-size: .875rem; }
 
   .contact {
     border: 0;
     padding: 0;
   }
 
-  address {
-    justify-content: center;
-    margin-top: .25rem;
-  }
+  address { justify-content: center; }
 }
 
 @media (max-width: 31rem) {
   address {
     display: grid;
     justify-items: center;
+    gap: 0;
   }
+
+  .call { width: min(100%, 15rem); }
+  .email { font-size: 1rem; }
 }
 
 @media (min-width: 34rem) and (max-height: 33rem) and (orientation: landscape) {
-  main {
-    grid-template:
-      'photo brand' 1fr
-      'photo contact' 1fr
-      / minmax(0, 1fr) minmax(14.5rem, .65fr);
-    gap: .85rem clamp(1.1rem, 3vw, 2.75rem);
+  main { grid-template-rows: minmax(10rem, 1fr) auto; }
+
+  .title-band {
+    --gutter: 1rem;
+    flex-direction: row;
     text-align: start;
   }
 
-  .photograph { aspect-ratio: auto; }
-  .wordmark { align-self: end; }
-  .name { font-size: clamp(2.4rem, 6vw, 4rem); }
-  .trade { margin-top: .45rem; }
-
-  .contact {
-    align-self: start;
-    border: 0;
-    padding: 0;
-  }
-
+  .name { font-size: clamp(2.45rem, 5.5vw, 3.4rem); }
+  .trade { font-size: .875rem; }
   address { justify-content: start; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .motion-layer, .motion-toggle:not([hidden]) { display: none; }
 }
