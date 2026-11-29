@@ -10,116 +10,56 @@
   font-display: swap;
 }
 
-:root {
-  color-scheme: light;
-  --paper: #f5eedf;
-  --ink: #26392e;
-  --rule: #b6b0a0;
-}
-
 * { box-sizing: border-box; }
 
 body {
   margin: 0;
-  background: var(--paper);
-  color: var(--ink);
+  background: #24352e;
+  color: #fff8e8;
   font: 1rem/1.5 'Parkly Soft Sans', Arial, sans-serif;
 }
 
 main {
+  position: relative;
+  isolation: isolate;
   display: grid;
-  grid-template-rows: minmax(13rem, 1fr) auto;
+  align-items: end;
   min-height: 100vh;
   min-height: 100svh;
+  padding-block: 1.25rem max(clamp(1.75rem, 5.3svh, 4.5rem), calc(env(safe-area-inset-bottom) + 1rem));
+  padding-inline: max(1.25rem, env(safe-area-inset-left)) max(1.25rem, env(safe-area-inset-right));
 }
 
-.photograph {
-  --crop-x: 50%;
-  --crop-y: 55%;
-  position: relative;
-  container-type: size;
-  overflow: hidden;
-  background: #34473d;
-}
-
-.shot {
+.shot, main::before {
   position: absolute;
   inset: 0;
   display: block;
   width: 100%;
   height: 100%;
+}
+
+.shot {
+  z-index: -2;
   object-fit: cover;
-  object-position: var(--crop-x) var(--crop-y);
+  object-position: 53% 53%;
 }
 
-/* Use the same cover scale and anchor as the original photograph. */
-.motion-layer {
-  position: absolute;
-  top: var(--crop-y);
-  left: var(--crop-x);
-  width: max(100%, calc(100cqh * 1280 / 698));
-  transform: translate(calc(-1 * var(--crop-x)), calc(-1 * var(--crop-y)));
-  pointer-events: none;
-}
-
-.motion-layer svg {
-  display: block;
-  width: 100%;
-  height: auto;
-}
-
-.motion-toggle {
-  position: absolute;
-  right: max(.75rem, env(safe-area-inset-right));
-  bottom: .75rem;
-  width: 44px;
-  height: 44px;
-  padding: 0;
-  border: 1px solid #fff7e86b;
-  border-radius: 50%;
-  background: #17251fbd;
-  color: var(--paper);
-  cursor: pointer;
-}
-
-.motion-toggle:not([hidden]) {
-  display: grid;
-  place-items: center;
-}
-
-.motion-toggle:hover { background: #17251f; }
-
-.motion-toggle::before {
+/* Feather the contrast around the lettering so the skyline keeps its original color. */
+main::before {
   content: '';
-  width: 11px;
-  height: 12px;
-  border-inline: 3px solid currentColor;
+  z-index: -1;
+  background: radial-gradient(
+    ellipse clamp(24rem, 49vw, 47rem) clamp(13rem, 41svh, 23rem) at 50% calc(100% - var(--shade-lift, 4.5rem)),
+    #101915d9 3%, #101915a6 32%, #1019154d 61%, transparent 100%
+  );
 }
 
-.motion-toggle[data-paused]::before {
-  width: 0;
-  height: 0;
-  margin-left: 2px;
-  border: 7px solid transparent;
-  border-right: 0;
-  border-left: 10px solid currentColor;
-}
-
-.motion-toggle:focus-visible {
-  outline: 2px solid var(--paper);
-  outline-offset: 3px;
-}
-
-.title-band {
-  --gutter: clamp(1.25rem, 4vw, 4rem);
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: .875rem clamp(1.25rem, 5vw, 4.5rem);
-  padding-block: clamp(1rem, 2vw, 1.5rem)
-    max(clamp(1rem, 2vw, 1.5rem), env(safe-area-inset-bottom));
-  padding-inline: max(var(--gutter), env(safe-area-inset-left))
-    max(var(--gutter), env(safe-area-inset-right));
+.details {
+  justify-self: center;
+  min-width: 0;
+  max-width: 100%;
+  text-align: center;
+  text-shadow: 0 1px 6px #101915c9;
 }
 
 .wordmark {
@@ -130,35 +70,28 @@ main {
 
 .name {
   display: block;
-  font: 400 clamp(2.6rem, 4.9vw, 4.4rem)/.88 'Canyon Rim', Georgia, serif;
+  font: 400 clamp(2.8rem, 6vw, 5.25rem)/.9 'Canyon Rim', Georgia, serif;
   letter-spacing: -.035em;
 }
 
 .trade {
   display: block;
-  margin-top: .55rem;
-  font-size: .9375rem;
-  letter-spacing: .14em;
-  line-height: 1.4;
+  margin-top: .7rem;
+  font-size: clamp(.875rem, 1.3vw, 1rem);
+  letter-spacing: .16em;
 }
 
-.contact {
-  min-width: 0;
-  border-inline-start: 1px solid var(--rule);
-  padding-inline-start: clamp(1.25rem, 3.5vw, 3.5rem);
-}
-
-.contact p {
-  margin: 0 0 .4rem;
+.details p {
+  margin: clamp(.75rem, 1.9svh, 1.35rem) 0 0;
   font-size: .9375rem;
-  letter-spacing: .09em;
+  letter-spacing: .07em;
 }
 
 address {
   display: flex;
-  align-items: center;
   flex-wrap: wrap;
-  gap: .25rem clamp(.75rem, 1.8vw, 1.5rem);
+  justify-content: center;
+  gap: 0 clamp(1.125rem, 3vw, 2rem);
   font-style: normal;
 }
 
@@ -166,80 +99,42 @@ address a {
   display: grid;
   align-content: center;
   min-height: 44px;
-  min-width: 0;
-  overflow-wrap: anywhere;
+  max-width: 100%;
   color: inherit;
   font-size: 1.0625rem;
   letter-spacing: .025em;
+  overflow-wrap: anywhere;
+  text-decoration-color: #fff8e8b3;
+  text-underline-offset: .24em;
 }
 
-.call {
-  padding-inline: 1.1rem;
-  background: var(--ink);
-  color: var(--paper);
-  border-radius: 2px;
-  text-align: center;
-  text-decoration: none;
-}
-
-.call:hover { background: #3a5143; }
-
-.email {
-  text-decoration-color: #64756a;
-  text-underline-offset: .25em;
-}
-
-.email:hover { text-decoration-color: currentColor; }
+address a:hover { text-decoration-color: currentColor; }
 
 address a:focus-visible {
-  outline: 2px solid var(--ink);
+  outline: 2px solid currentColor;
   outline-offset: 3px;
 }
 
-@media (max-width: 49rem), (orientation: portrait) {
-  .photograph { --crop-x: 63%; }
-
-  .title-band {
-    flex-direction: column;
-    text-align: center;
-  }
-
-  .name { font-size: clamp(2.4rem, 11vw, 3.6rem); }
-  .trade { font-size: .875rem; }
-
-  .contact {
-    border: 0;
-    padding: 0;
-  }
-
-  address { justify-content: center; }
+@media (orientation: portrait) {
+  .shot { object-position: 68% 50%; }
 }
 
-@media (max-width: 31rem) {
+@media (max-width: 36rem) and (orientation: portrait) {
+  .name { font-size: clamp(2.7rem, 11vw, 3.8rem); }
+
   address {
     display: grid;
     justify-items: center;
-    gap: 0;
   }
-
-  .call { width: min(100%, 15rem); }
-  .email { font-size: 1rem; }
 }
 
-@media (min-width: 34rem) and (max-height: 33rem) and (orientation: landscape) {
-  main { grid-template-rows: minmax(10rem, 1fr) auto; }
-
-  .title-band {
-    --gutter: 1rem;
-    flex-direction: row;
-    text-align: start;
-  }
-
-  .name { font-size: clamp(2.45rem, 5.5vw, 3.4rem); }
-  .trade { font-size: .875rem; }
-  address { justify-content: start; }
+@media (max-height: 41rem) and (orientation: portrait) {
+  main { --shade-lift: 7rem; }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .motion-layer, .motion-toggle:not([hidden]) { display: none; }
+@media (max-height: 32rem) and (orientation: landscape) {
+  main { padding-bottom: max(.75rem, env(safe-area-inset-bottom)); }
+  .name { font-size: clamp(2rem, 4.7vw, 3.4rem); }
+  .trade { margin-top: .35rem; }
+  .details p { margin-top: .45rem; }
 }
