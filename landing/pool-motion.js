@@ -6,30 +6,45 @@ if (photo && CSS.supports('width', '1cqh') && !navigator.connection?.saveData) {
   const layer = photo.querySelector('.motion-layer');
   const toggle = photo.querySelector('.motion-toggle');
   const template = photo.querySelector('#water-motion');
-  let ripple;
+  let offset;
+  let frame;
+  let lastDraw = 0;
   let paused = false;
+
+  function drawRipple(now) {
+    if (now - lastDraw >= 1000 / 24) {
+      const cycle = (now % 6000) / 6000;
+      const swell = (1 - Math.cos(cycle * 2 * Math.PI)) / 2;
+      offset.setAttribute('dx', (swell * 14).toFixed(2));
+      offset.setAttribute('dy', (swell * -12).toFixed(2));
+      lastDraw = now;
+    }
+    frame = requestAnimationFrame(drawRipple);
+  }
+
+  function showMotion(playing) {
+    layer.hidden = !playing;
+    if (playing) {
+      frame ??= requestAnimationFrame(drawRipple);
+    } else if (frame !== undefined) {
+      cancelAnimationFrame(frame);
+      frame = undefined;
+    }
+  }
 
   function updateMotion() {
     if (motionPreference.matches) {
-      ripple?.pauseAnimations();
-      layer.hidden = true;
+      showMotion(false);
       toggle.hidden = true;
       return;
     }
 
-    if (!ripple) {
-      const effect = template.content.cloneNode(true);
-      const svg = effect.querySelector('svg');
-      if (typeof svg.pauseAnimations !== 'function') return;
-      layer.append(effect);
-      ripple = svg;
+    if (!offset) {
+      layer.append(template.content.cloneNode(true));
+      offset = layer.querySelector('feOffset');
     }
 
-    const playing = !paused && !document.hidden;
-    layer.hidden = !playing;
-    if (playing) ripple.unpauseAnimations();
-    else ripple.pauseAnimations();
-
+    showMotion(!paused && !document.hidden);
     toggle.hidden = false;
     toggle.toggleAttribute('data-paused', paused);
     toggle.setAttribute('aria-label', paused ? 'Play water motion' : 'Pause water motion');
