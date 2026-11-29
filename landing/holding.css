@@ -10,105 +10,172 @@
   font-display: swap;
 }
 
+:root {
+  color-scheme: light;
+  --paper: #f5eedf;
+  --ink: #26392e;
+  --rule: #b6b0a0;
+}
+
 * { box-sizing: border-box; }
 
 body {
   margin: 0;
-  background: #203326;
-  color: #fff7e8;
+  background: var(--paper);
+  color: var(--ink);
   font: 1rem/1.5 'Parkly Soft Sans', Arial, sans-serif;
 }
 
 main {
-  position: relative;
-  isolation: isolate;
+  --margin: clamp(1rem, 2.3vw, 2.25rem);
   display: grid;
-  align-items: end;
+  grid-template:
+    'photo photo' minmax(22rem, 1fr)
+    'brand contact' auto
+    / minmax(0, 1fr) auto;
+  gap: clamp(1.25rem, 3vw, 2.25rem) clamp(1.5rem, 5vw, 5rem);
+  width: min(100%, 120rem);
   min-height: 100vh;
   min-height: 100svh;
-  padding: clamp(1.5rem, 6vw, 6rem);
-  padding-bottom: max(clamp(1.5rem, 6vw, 6rem), env(safe-area-inset-bottom));
+  margin-inline: auto;
+  padding-block: max(var(--margin), env(safe-area-inset-top))
+    max(var(--margin), env(safe-area-inset-bottom));
+  padding-inline: max(var(--margin), env(safe-area-inset-left))
+    max(var(--margin), env(safe-area-inset-right));
 }
 
-.backdrop, main::before {
+.photograph {
+  position: relative;
+  grid-area: photo;
+  background: #d0c6b2;
+}
+
+.photograph img {
   position: absolute;
   inset: 0;
+  display: block;
   width: 100%;
   height: 100%;
-}
-
-.backdrop {
-  z-index: -2;
   object-fit: cover;
-  object-position: 58% center;
+  object-position: 50% 53%;
 }
 
-main::before {
-  content: '';
-  z-index: -1;
-  background: linear-gradient(0deg, #101e19f5 0%, #101e19b3 29%, transparent 70%);
-}
-
-h1 {
+.wordmark {
+  grid-area: brand;
+  align-self: center;
   margin: 0;
-  font-size: clamp(.9rem, 2vw, 1.25rem);
-  font-weight: 400;
-  letter-spacing: .1em;
   text-transform: uppercase;
+  font-weight: 400;
 }
 
-h1 span {
+.name {
   display: block;
-  margin-bottom: .6rem;
-  font: 400 clamp(3.4rem, 11vw, 8rem)/.9 'Canyon Rim', Georgia, serif;
-  letter-spacing: -.045em;
+  font: 400 clamp(3.25rem, 5.6vw, 5.25rem)/.88 'Canyon Rim', Georgia, serif;
+  letter-spacing: -.035em;
+}
+
+.trade {
+  display: block;
+  margin-top: .7rem;
+  font-size: clamp(.9rem, 1.35vw, 1.0625rem);
+  letter-spacing: .14em;
+  line-height: 1.4;
 }
 
 .contact {
-  width: fit-content;
-  max-width: 100%;
-  margin-top: clamp(1.4rem, 4vw, 2rem);
-  padding-top: .75rem;
-  border-top: 1px solid #fff7e882;
+  grid-area: contact;
+  align-self: center;
+  border-inline-start: 1px solid var(--rule);
+  padding-inline-start: clamp(1.5rem, 3.7vw, 3.75rem);
 }
 
-.contact p { margin: 0; }
+.contact p {
+  margin: 0;
+  font-size: .9375rem;
+  letter-spacing: .11em;
+}
 
 address {
   display: flex;
   flex-wrap: wrap;
-  column-gap: 1.4rem;
+  gap: 0 clamp(.9rem, 2vw, 1.75rem);
   font-style: normal;
 }
 
-a {
+address a {
   display: grid;
   align-content: center;
   min-height: 44px;
-  max-width: 100%;
+  min-width: 0;
   overflow-wrap: anywhere;
   color: inherit;
-  text-underline-offset: .24em;
+  font-size: 1.0625rem;
+  letter-spacing: .025em;
+  text-decoration-color: #64756a;
+  text-underline-offset: .26em;
 }
 
-a:focus-visible {
+address a:hover { text-decoration-color: currentColor; }
+
+address a:focus-visible {
   outline: 2px solid currentColor;
-  outline-offset: 3px;
+  outline-offset: 4px;
 }
 
-@media (max-width: 36rem) {
-  .backdrop { object-position: 64% center; }
-  main::before {
-    background: linear-gradient(0deg, #101e19fa 0%, #101e19c7 25%, transparent 63%);
+@media (max-width: 49rem), (orientation: portrait) {
+  main {
+    --margin: clamp(1rem, 4vw, 1.5rem);
+    grid-template:
+      'brand' minmax(min-content, 1fr)
+      'photo' auto
+      'contact' minmax(min-content, 1.1fr)
+      / minmax(0, 1fr);
+    gap: clamp(1.1rem, 4vh, 2rem);
+    text-align: center;
   }
-  address { display: grid; }
-  a { justify-self: start; }
+
+  .name { font-size: clamp(2.9rem, 12vw, 4.5rem); }
+  .photograph { aspect-ratio: 4 / 3; }
+  .photograph img { object-position: 53% 54%; }
+
+  .contact {
+    border: 0;
+    padding: 0;
+  }
+
+  address {
+    justify-content: center;
+    margin-top: .25rem;
+  }
 }
 
-@media (max-height: 34rem) and (orientation: landscape) {
-  main { padding-block: 1.25rem; }
-  main::before {
-    background: linear-gradient(75deg, #101e19f0, #101e19a8 45%, transparent 85%);
+@media (max-width: 31rem) {
+  address {
+    display: grid;
+    justify-items: center;
   }
-  h1 span { font-size: clamp(3rem, 13vh, 5.5rem); }
+}
+
+@media (min-width: 34rem) and (max-height: 33rem) and (orientation: landscape) {
+  main {
+    grid-template:
+      'photo brand' 1fr
+      'photo contact' 1fr
+      / minmax(0, 1fr) minmax(14.5rem, .65fr);
+    gap: .85rem clamp(1.1rem, 3vw, 2.75rem);
+    text-align: start;
+  }
+
+  .photograph { aspect-ratio: auto; }
+  .wordmark { align-self: end; }
+  .name { font-size: clamp(2.4rem, 6vw, 4rem); }
+  .trade { margin-top: .45rem; }
+
+  .contact {
+    align-self: start;
+    border: 0;
+    padding: 0;
+  }
+
+  address { justify-content: start; }
 }
